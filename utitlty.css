@@ -1,0 +1,430 @@
+.flex{
+    display: flex;
+}
+.not-allow:hover{
+  cursor: not-allowed;
+}
+.justify-center{
+    justify-content: center;
+}
+.align-center{
+    align-items: center;
+}
+.border{
+    border: 2px solid black;
+}
+.invert{
+    filter: invert(1);
+}
+.bottom0{
+  bottom: 0 !important;
+}
+.thirty{
+  left: 51.7% !important;
+}
+.minus{
+  left: 0 !important;
+}
+
+
+/* =========================================================
+   Classy Dark-Themed Scrollbar (Midnight & Champagne Gold)
+   ========================================================= */
+
+/* 1. Standard fallback for Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  :root {
+    scrollbar-width: thin;
+    scrollbar-color: #3f3f46 #09090b;
+  }
+}
+
+/* 1. Standard fallback for Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  :root {
+    scrollbar-width: thin;
+    scrollbar-color: #3f3f46 #09090b;
+  }
+}
+
+/* 2. Full customization for Chrome, Edge, and Safari */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+  border-left: 1px solid #18181b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #27272a 0%, #18181b 100%);
+  border-radius: 999px;
+  border: 2px solid #09090b;
+  /* Changed: Subtle frosted glass edge instead of gold */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #3f3f46 0%, #27272a 100%);
+  /* Changed: Soft silver sheen on hover */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+::-webkit-scrollbar-thumb:active {
+  /* Changed: Sleek slate gray when dragging */
+  background: #71717a;
+}
+
+::-webkit-scrollbar-corner {
+  background: #09090b;
+}
+
+
+.player-btn {
+      position: relative; /* Lets the two images stack on top of each other */
+     width: fit-content;
+    transform: scale(1.1);
+      background-color: transparent;
+      /* background-color: black; */
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+        .player-btn img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 24px;
+      height: 24px;
+      transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    }
+     .play-icon {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+
+    .pause-icon {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7) rotate(-90deg);
+    }
+      .player-btn.playing .play-icon {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7) rotate(90deg);
+    }
+
+    .player-btn.playing .pause-icon {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+
+    .equalizer {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 48px;
+    width: 36px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+}
+
+.equalizer span {
+    display: block;
+    width: 9px;
+    background: white;
+    border-radius: 1px;
+    transform-origin: bottom;
+
+    animation: equalize 0.7s ease-in-out infinite alternate;
+    animation-play-state: paused;
+}
+
+.equalizer span:nth-child(1) {
+    height: 23px;
+    animation-delay: -0.2s;
+}
+
+.equalizer span:nth-child(2) {
+    height: 48px;
+    animation-delay: -0.5s;
+}
+
+.equalizer span:nth-child(3) {
+    height: 38px;
+    animation-delay: -0.35s;
+}
+
+.equalizer.is-playing {
+    opacity: 1;
+    visibility: visible;
+}
+
+.equalizer.is-playing span {
+    animation-play-state: running;
+}
+
+@keyframes equalize {
+    from {
+        transform: scaleY(0.25);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+
+    :root{
+      --opacity: 0;
+    }
+   
+.svg {
+    transition: transform 0.5s ease-out;
+    width: 116px;
+    position: absolute;
+    padding: 4px;
+    top: 6px;
+    right: -40px;
+}
+
+.song p {
+position: absolute;
+    user-select: none;
+    pointer-events: none;
+    opacity: var(--opacity);
+    transition: opacity 0.5s ease-in;
+    right: 7px;
+    font-size: 15px;
+}
+
+/* Hovering the stationary parent prevents the runaway loop */
+.song:hover {
+  --opacity: 1;
+}
+
+.song:hover .svg {
+  /* transform: translate(58px); */
+  transform: translate(-60px);
+} 
+
+@media (max-width: 1200px){
+ 
+}
+@media (max-width: 967px){
+   .songName {
+    position: absolute;
+    left: 23px;
+    bottom: 16px;
+    font-size: 0.9em;
+    overflow: clip;
+    width: 33%;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    line-height: 3;
+   }
+   
+}
+
+@media (max-width: 915px){
+ 
+    
+    .songbtns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 29px;
+    padding-top: 12px;
+}
+
+.left{
+  width: 50%;
+}
+.songTime {
+    position: absolute;
+    right: 26px;
+    top: 30px;
+    font-size: 17px;
+}
+  .song .anchors{
+    width: 30vw;
+   }
+   
+.song .svg {
+    transition: none;
+    width: 116px;
+    position: absolute;
+    padding: 4px;
+    top: 6px;
+    right: -40px;
+}
+
+.left .song p {
+position: absolute;
+    user-select: none;
+    pointer-events: none;
+    opacity: var(--opacity);
+    transition: none;
+    right: 7px;
+    font-size: 15px;
+}
+
+/* Hovering the stationary parent prevents the runaway loop */
+.song:hover p{
+  opacity: 0;
+}
+
+.song:hover .svg {
+  /* transform: translate(58px); */
+  transform: none;
+  animation: none;
+} 
+.left{
+    width: 50%;
+    height: calc(100vh - 3.2rem);
+    background-color: #121212;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: absolute;
+    z-index: 50;
+    left: -100%;
+}
+.slide{
+  visibility: visible;
+}
+.playbar {
+    position: fixed;
+    bottom: 9px;
+    background-color: #4ba94d;
+    width: 93vw;
+    padding: 12px;
+    border-radius: 35px;
+    height: 12.5vh;
+    right: 12px;
+    justify-content: center;
+    /* justify-self: center; */
+}
+.right{
+  width: 100vw;
+}
+.songName{
+position: absolute;
+left: 23px;
+bottom: 16px;
+overflow: clip;
+width: 37%;
+text-overflow: none;
+white-space: unset;
+line-height: normal;
+padding-bottom: 12px;
+font-size: 16px;
+}
+.songName{
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  text-overflow: clip;
+  overflow: hidden;
+  max-height: 44px;
+}
+.slide{
+  left: 0px;
+}
+}
+
+@media (max-width: 615px){
+
+  .playbar .songName{
+    text-overflow: ellipsis;
+    overflow: clip;
+    height: 56px;
+    width: 30%;
+
+  }
+  .volume{
+    right: 24%;
+  }
+    .song .anchors{
+    width: 20vw;
+   }
+  .circle{
+    left: -1%;
+  }
+      .playbar {
+        position: fixed;
+        bottom: 9px;
+        background-color: #4ba94d;
+        width: 93vw;
+        padding: 12px;
+        border-radius: 35px;
+        height: 11.5vh;
+        right: 4px;
+          }
+          .seekbar{
+            width: 96%;
+
+          }
+          .songTime{
+            right: 7px;
+
+          }
+  nav .rtnvp{
+    display: none;
+  }
+  nav .rtnvp{
+    display: none;
+  }
+  .lftnvp {
+    gap: 15px;
+    align-items: center;
+    margin-left: 7px;
+    width: 100%;
+    justify-content: center;
+}
+
+}
+
+
+@media (max-width: 615px){
+  .right .card-container .card img {
+    width: 299px;
+    border-radius: 6px;
+}
+.right .card-container .card{
+  margin-left: 15px;
+}
+    .playbar .songName {
+        text-overflow: ellipsis;
+        overflow: clip;
+        /* height: 56px; */
+        width: 30%;
+        left: revert-layer;
+    }
+    .playbar{
+      height: 15vh;
+    }
+    .card-container{
+      margin-left: 80px;
+
+    }
+
+}
+@media (max-width: 500px){
+  .card-container{
+    margin-left: 0
+  }  
+ 
+  .seekbar{
+    width: 93%
+  }
+  .songTime{
+    font-size: 15px;
+  }
+  .volume{
+    top:-20px;
+    right: 17%;
+  }
+}
