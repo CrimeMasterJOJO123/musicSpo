@@ -367,9 +367,11 @@ position: absolute;
 }
 #on{
     opacity: 1;
+    cursor: pointer;
 }
 #mute{
     opacity: 0;
+    cursor: pointer;
 }
 .vol-btn.updown #on{
     opacity: 0;
@@ -401,3 +403,6 @@ position: absolute;
     --op: 1;
     opacity: 1;
 }
+
+
+
