@@ -176,6 +176,8 @@ async function displayfolders() {
       document.querySelectorAll(".card").forEach(e =>
         e.addEventListener("click", (async eve => {
           btn.classList.remove("playing")
+          
+          
           await getSongs(`songs/${eve.currentTarget.dataset.folder}/`)
           playSong(SongList[0], false)
 
@@ -276,6 +278,7 @@ document.querySelector(".slide").addEventListener("click", () => {
 
 })
 document.addEventListener("keydown", (event) => {
+  event.preventDefault
   if (event.key === "ArrowLeft") {
     if (btn.classList.contains("playing")) {
       player.currentTime -= 5
@@ -311,3 +314,14 @@ document.querySelector(".vol-btn").addEventListener("dblclick", (e)=>{
 })
 
 
+
+
+document.querySelector('.vol-btn').addEventListener('click', ()=>{
+  document.querySelector('.vertical').style.opacity = 1
+  setTimeout(() => {
+    if(document.querySelector('.vertical').style.opacity = 1){
+      document.querySelector('.vertical').style.opacity = 0
+    }
+  }, 5000);
+
+})
